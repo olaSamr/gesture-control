@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Control - Hand-Powered Music Mixer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- main visualizer canvas - this is where the magic particles and shapes live -->
+    <canvas id="visualizer"></canvas>
+
+    <!-- UI overlay panel -->
+    <div id="ui-panel">
+        <div id="header">
+            <h1>GESTURE CTRL</h1>
+            <span id="status-indicator" class="disconnected">CAM OFF</span>
+        </div>
+
+        <div id="webcam-container">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="hand-overlay"></canvas>
+        </div>
+
+        <div id="gesture-display">
+            <div class="gesture-info">
+                <span class="label">LEFT</span>
+                <span id="gesture-left" class="gesture-value">--</span>
+            </div>
+            <div class="gesture-info">
+                <span class="label">RIGHT</span>
+                <span id="gesture-right" class="gesture-value">--</span>
+            </div>
+        </div>
+
+        <div id="audio-meters">
+            <div class="meter">
+                <span class="label">BASS</span>
+                <div class="meter-bar"><div id="meter-bass" class="meter-fill"></div></div>
+            </div>
+            <div class="meter">
+                <span class="label">LEAD</span>
+                <div class="meter-bar"><div id="meter-lead" class="meter-fill"></div></div>
+            </div>
+            <div class="meter">
+                <span class="label">MASTER</span>
+                <div class="meter-bar"><div id="meter-master" class="meter-fill"></div></div>
+            </div>
+        </div>
+
+        <div id="preset-display">
+            <span class="label">PRESET</span>
+            <span id="current-preset" class="preset-value">SAW BASS</span>
+        </div>
+
+        <div id="beat-display">
+            <span class="label">BEAT</span>
+            <span id="beat-status" class="beat-value">STOPPED</span>
+        </div>
+
+        <div id="controls-hint">
+            <p>Open palm = volume | Pinch = filter | Spread = reverb</p>
+            <p>Fist = mute | Point up = beat | Swipe = preset</p>
+        </div>
+
+        <button id="start-btn">START</button>
+    </div>
+
+    <!-- mediapipe hands via CDN - the heavy lifting for hand tracking -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js"></script>
+
+    <!-- our modules -->
+    <script src="audio-engine.js"></script>
+    <script src="gesture-engine.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

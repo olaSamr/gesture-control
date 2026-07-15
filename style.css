@@ -1,0 +1,257 @@
+/* === GESTURE CONTROL - FUTURISTIC INSTRUMENT UI === */
+/* dark theme, neon accents, everything feels like you're piloting a spacecraft */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #0a0a0f;
+    font-family: 'Courier New', monospace;
+    color: #e0e0e0;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* the visualizer canvas is fullscreen behind everything */
+#visualizer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* UI panel floats on the right side - translucent glass morphism */
+#ui-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background: rgba(10, 10, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 0 30px rgba(100, 200, 255, 0.05),
+                inset 0 0 30px rgba(100, 200, 255, 0.02);
+}
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#header h1 {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #64c8ff;
+    text-shadow: 0 0 10px rgba(100, 200, 255, 0.5);
+}
+
+#status-indicator {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+#status-indicator.connected {
+    background: rgba(0, 255, 100, 0.2);
+    color: #00ff64;
+    border: 1px solid rgba(0, 255, 100, 0.4);
+}
+
+#status-indicator.disconnected {
+    background: rgba(255, 50, 50, 0.2);
+    color: #ff3232;
+    border: 1px solid rgba(255, 50, 50, 0.4);
+}
+
+/* webcam feed + hand overlay stacked */
+#webcam-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(100, 200, 255, 0.15);
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* mirror so it feels natural */
+}
+
+#hand-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1); /* mirror to match video */
+}
+
+/* gesture readout */
+#gesture-display {
+    display: flex;
+    gap: 12px;
+}
+
+.gesture-info {
+    flex: 1;
+    background: rgba(100, 200, 255, 0.05);
+    border: 1px solid rgba(100, 200, 255, 0.1);
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+.label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #888;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.gesture-value {
+    font-size: 13px;
+    color: #64c8ff;
+    font-weight: bold;
+}
+
+/* audio level meters */
+#audio-meters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.meter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.meter .label {
+    width: 50px;
+    margin-bottom: 0;
+    text-align: right;
+}
+
+.meter-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #64c8ff, #c864ff);
+    transition: width 0.05s ease-out;
+    box-shadow: 0 0 6px rgba(100, 200, 255, 0.4);
+}
+
+/* preset and beat displays */
+#preset-display, #beat-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-top: 1px solid rgba(100, 200, 255, 0.08);
+}
+
+.preset-value {
+    font-size: 12px;
+    color: #c864ff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.beat-value {
+    font-size: 12px;
+    color: #ff6464;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.beat-value.playing {
+    color: #00ff64;
+}
+
+/* control hints at the bottom */
+#controls-hint {
+    border-top: 1px solid rgba(100, 200, 255, 0.08);
+    padding-top: 10px;
+}
+
+#controls-hint p {
+    font-size: 9px;
+    color: #555;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+/* the big start button */
+#start-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(100, 200, 255, 0.2), rgba(200, 100, 255, 0.2));
+    border: 1px solid rgba(100, 200, 255, 0.4);
+    border-radius: 8px;
+    color: #64c8ff;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#start-btn:hover {
+    background: linear-gradient(135deg, rgba(100, 200, 255, 0.3), rgba(200, 100, 255, 0.3));
+    box-shadow: 0 0 20px rgba(100, 200, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+#start-btn:active {
+    transform: translateY(0);
+}
+
+#start-btn.running {
+    background: rgba(255, 50, 50, 0.15);
+    border-color: rgba(255, 50, 50, 0.4);
+    color: #ff6464;
+}
+
+/* responsive - on smaller screens, panel goes to bottom */
+@media (max-width: 768px) {
+    #ui-panel {
+        top: auto;
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+
+    #webcam-container {
+        aspect-ratio: 16/9;
+    }
+}
